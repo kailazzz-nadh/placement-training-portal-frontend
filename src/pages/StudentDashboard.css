@@ -1,0 +1,281 @@
+
+* {
+    box-sizing: border-box;
+}
+
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+    background: #f8f7fc;
+    font-family: "Inter", "Segoe UI", sans-serif;
+}
+
+.dashboard-main {
+    flex: 1;
+    min-width: 0;
+    padding: 30px 40px;
+}
+
+/* HEADER */
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.dashboard-header h2 {
+    margin: 0;
+    color: #2e1065;
+    font-size: 24px;
+}
+
+.dashboard-header p {
+    margin-top: 7px;
+    color: #9183a7;
+    font-size: 13px;
+}
+
+.dashboard-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #49366a;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.user-avatar {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #ede4ff;
+    color: #6d28d9;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+/* WELCOME SECTION */
+
+.dashboard-welcome {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 35px 40px;
+    border-radius: 18px;
+    color: white;
+    background: linear-gradient(120deg, #5b21b6, #9333ea, #a855f7);
+    box-shadow: 0 12px 25px rgba(109, 40, 217, 0.15);
+}
+
+.welcome-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #e9d5ff;
+    font-weight: 700;
+}
+
+.dashboard-welcome h1 {
+    margin: 13px 0;
+    font-size: 32px;
+}
+
+.dashboard-welcome p {
+    max-width: 490px;
+    color: #f3e8ff;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.welcome-emoji {
+    font-size: 65px;
+}
+
+/* OVERVIEW CARDS */
+
+.dashboard-overview {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin: 30px 0 40px;
+}
+
+.overview-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 23px;
+    background: white;
+    border: 1px solid #eee8f7;
+    border-radius: 14px;
+}
+
+.overview-icon {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 23px;
+}
+
+.overview-icon.purple {
+    background: #f0e8ff;
+}
+
+.overview-icon.blue {
+    background: #e8f1ff;
+}
+
+.overview-icon.green {
+    background: #e5f8ef;
+}
+
+.overview-card h3 {
+    margin: 0;
+    color: #2e1065;
+    font-size: 24px;
+}
+
+.overview-card p {
+    margin: 6px 0 0;
+    color: #9588a8;
+    font-size: 12px;
+}
+
+/* LEARNING SECTION */
+
+.dashboard-section {
+    margin-top: 35px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    margin: 0;
+    color: #2e1065;
+    font-size: 20px;
+}
+
+.section-heading p {
+    margin-top: 6px;
+    color: #9588a8;
+    font-size: 13px;
+}
+
+.view-all-btn {
+    padding: 10px 18px;
+    border: 1px solid #d9c9f5;
+    border-radius: 8px;
+    background: white;
+    color: #7c3aed;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.learning-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.learning-card {
+    padding: 25px;
+    border: 1px solid #eee8f7;
+    border-radius: 14px;
+    background: white;
+}
+
+.learning-icon {
+    font-size: 28px;
+}
+
+.learning-card h3 {
+    margin: 16px 0 8px;
+    color: #3b2760;
+    font-size: 17px;
+}
+
+.learning-card p {
+    min-height: 42px;
+    color: #9183a7;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.progress-bar {
+    height: 7px;
+    margin-top: 20px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #eee8f7;
+}
+
+.progress-bar div {
+    height: 100%;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #7c3aed, #a855f7);
+}
+
+.progress-text {
+    display: block;
+    margin-top: 9px;
+    color: #8b5cf6;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+    .dashboard-main {
+        padding: 25px;
+    }
+
+    .dashboard-overview {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+    .dashboard-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+    }
+
+    .dashboard-main {
+        padding: 20px;
+    }
+
+    .dashboard-overview,
+    .learning-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-welcome {
+        padding: 25px;
+    }
+
+    .dashboard-welcome h1 {
+        font-size: 25px;
+    }
+
+    .welcome-emoji {
+        font-size: 40px;
+    }
+}
