@@ -1,97 +1,292 @@
 
+* {
+    box-sizing: border-box;
+}
+
+html, body, #root {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+}
+
 .register-container {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    font-family: "Inter", "Segoe UI", sans-serif;
+}
+
+/* LEFT WELCOME SECTION */
+
+.register-welcome {
+    width: 45%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 55px;
+    color: white;
+    background: linear-gradient(
+        135deg,
+        #4c1d95,
+        #7c3aed,
+        #a855f7
+    );
+}
+
+.welcome-content {
+    max-width: 480px;
+    width: 100%;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 110px;
+}
+
+.brand-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.18);
+    font-size: 27px;
+}
+
+.brand-details h2 {
+    margin: 0;
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    color: #ffffff;
+}
+
+.brand-details span {
+    display: block;
+    margin-top: 5px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #e9d5ff;
+}
+
+.welcome-text h1 {
+    font-size: 46px;
+    line-height: 1.2;
+    margin-bottom: 22px;
+}
+
+.welcome-text p {
+    color: #ede9fe;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 35px;
+}
+
+.welcome-features {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    font-size: 15px;
+    color: #ffffff;
+}
+
+.welcome-footer {
+    margin-top: 110px;
+    padding-top: 25px;
+    border-top: 1px solid rgba(255,255,255,0.25);
+    color: #e9d5ff;
+    font-size: 13px;
+}
+
+/* RIGHT FORM SECTION */
+
+.register-form-section {
+    width: 55%;
     min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
-    background: #f1f5f9;
-    padding: 30px 15px;
+    padding: 45px 35px;
+    background: #f8f7fc;
 }
 
 .register-card {
     width: 100%;
-    max-width: 450px;
-    background: white;
-    padding: 35px;
-    border-radius: 12px;
-    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+    max-width: 470px;
+    padding: 38px;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 15px 45px rgba(46, 16, 101, 0.09);
 }
 
 .register-card h1 {
+    margin: 0 0 10px;
+    color: #2e1065;
+    font-size: 31px;
+    font-weight: 750;
     text-align: center;
-    color: #1e293b;
-    margin-bottom: 8px;
 }
 
 .register-subtitle {
     text-align: center;
-    color: #64748b;
-    margin-bottom: 25px;
+    color: #8b7ca7;
+    font-size: 14px;
+    margin-bottom: 30px;
 }
 
 .form-group {
+    display: flex;
+    flex-direction: column;
     margin-bottom: 18px;
 }
 
 .form-group label {
-    display: block;
-    margin-bottom: 7px;
+    color: #3b2760;
+    font-size: 14px;
     font-weight: 600;
-    color: #334155;
+    margin-bottom: 8px;
 }
 
 .form-group input {
     width: 100%;
-    padding: 12px;
-    border: 1px solid #cbd5e1;
-    border-radius: 7px;
-    font-size: 14px;
-    box-sizing: border-box;
+    padding: 13px 15px;
+    border: 1px solid #ddd2f5;
+    border-radius: 9px;
     outline: none;
+    background: #faf8ff;
+    color: #2e1065;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.form-group input::placeholder {
+    color: #a99bbb;
 }
 
 .form-group input:focus {
-    border-color: #2563eb;
+    border-color: #8b5cf6;
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(139,92,246,0.12);
+}
+
+.form-group input:-webkit-autofill,
+.form-group input:-webkit-autofill:hover,
+.form-group input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #2e1065;
+    -webkit-box-shadow: 0 0 0 1000px #faf8ff inset;
 }
 
 .register-card button {
     width: 100%;
-    padding: 13px;
-    background: #2563eb;
-    color: white;
+    padding: 14px;
+    margin-top: 8px;
     border: none;
-    border-radius: 7px;
-    font-size: 16px;
-    font-weight: 600;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #6d28d9, #9333ea);
+    color: white;
+    font-size: 15px;
+    font-weight: 650;
     cursor: pointer;
+    transition: 0.3s;
 }
 
-.register-card button:hover {
-    background: #1d4ed8;
+.register-card button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(109,40,217,0.25);
 }
 
 .register-card button:disabled {
-    opacity: 0.7;
+    opacity: 0.65;
     cursor: not-allowed;
 }
 
+.error-message {
+    padding: 12px;
+    margin-bottom: 18px;
+    border-radius: 8px;
+    background: #fee2e2;
+    color: #b91c1c;
+    font-size: 13px;
+}
+
 .login-link {
+    margin-top: 25px;
     text-align: center;
-    margin-top: 22px;
-    color: #64748b;
+    color: #75658d;
+    font-size: 14px;
 }
 
 .login-link a {
-    color: #2563eb;
+    color: #7c3aed;
+    font-weight: 700;
     text-decoration: none;
-    font-weight: 600;
 }
 
-.error-message {
-    background: #fee2e2;
-    color: #b91c1c;
-    padding: 10px;
-    border-radius: 6px;
-    margin-bottom: 18px;
-    font-size: 14px;
+.login-link a:hover {
+    color: #5b21b6;
+    text-decoration: underline;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+    .register-welcome {
+        width: 40%;
+        padding: 30px;
+    }
+
+    .register-form-section {
+        width: 60%;
+        padding: 25px;
+    }
+
+    .welcome-text h1 {
+        font-size: 34px;
+    }
+
+    .brand {
+        margin-bottom: 65px;
+    }
+
+    .welcome-footer {
+        margin-top: 65px;
+    }
+}
+
+@media (max-width: 650px) {
+    .register-container {
+        flex-direction: column;
+    }
+
+    .register-welcome {
+        width: 100%;
+        min-height: auto;
+        padding: 35px 25px;
+    }
+
+    .brand {
+        margin-bottom: 35px;
+    }
+
+    .welcome-text h1 {
+        font-size: 32px;
+    }
+
+    .welcome-footer {
+        margin-top: 35px;
+    }
+
+    .register-form-section {
+        width: 100%;
+        min-height: auto;
+        padding: 30px 18px;
+    }
+
+    .register-card {
+        padding: 28px 22px;
+    }
 }

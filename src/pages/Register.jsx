@@ -51,9 +51,50 @@ function Register() {
         }
     };
 
-    return (
-        <div className="register-container">
+    
+return (
+    <div className="register-container">
 
+        {/* Left welcome section */}
+        <div className="register-welcome">
+            <div className="welcome-content">
+              
+<div className="brand">
+    <div className="brand-icon">
+        <span>🎓</span>
+    </div>
+
+    <div className="brand-details">
+        <h2>CareerLaunch</h2>
+        <span>PLACEMENT & LEARNING PORTAL</span>
+    </div>
+</div>
+
+
+                <div className="welcome-text">
+                    <h1>Build Your Future With Us</h1>
+
+                    <p>
+                        Prepare yourself for success.
+                        Learn new skills, practice your knowledge
+                        and get ready for your dream career.
+                    </p>
+
+                    <div className="welcome-features">
+                        <div>✓ Structured Training Programs</div>
+                        <div>✓ Practice and Assessments</div>
+                        <div>✓ Career Preparation</div>
+                    </div>
+                </div>
+
+                <div className="welcome-footer">
+                    Your journey towards a successful career starts here.
+                </div>
+            </div>
+        </div>
+
+        {/* Right registration section */}
+        <div className="register-form-section">
             <div className="register-card">
 
                 <h1>Create Account</h1>
@@ -63,9 +104,7 @@ function Register() {
                 </p>
 
                 {error && (
-                    <div className="error-message">
-                        {error}
-                    </div>
+                    <div className="error-message">{error}</div>
                 )}
 
                 <form onSubmit={handleSubmit}>
@@ -118,10 +157,7 @@ function Register() {
                         />
                     </div>
 
-                    <button
-                        type="submit"
-                        disabled={loading}
-                    >
+                    <button type="submit" disabled={loading}>
                         {loading ? "Creating Account..." : "Register"}
                     </button>
 
@@ -133,9 +169,11 @@ function Register() {
                 </p>
 
             </div>
-
         </div>
-    );
+
+    </div>
+);
+
 }
 
 export default Register;
