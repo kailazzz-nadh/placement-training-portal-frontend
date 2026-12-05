@@ -267,4 +267,24 @@
     .login-card {
         padding: 30px 22px;
     }
+
+/* Login field validation styles */
+
+.field-error {
+    display: block;
+    color: #dc3545;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.input-error {
+    border: 1px solid #dc3545 !important;
+    outline: none;
+}
+
+.input-error:focus {
+    border-color: #dc3545 !important;
+    box-shadow: 0 0 0 2px rgba(220, 53, 69, 0.1);
+}
+
 }

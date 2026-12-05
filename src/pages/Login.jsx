@@ -5,7 +5,6 @@ import api from "../services/api";
 import "./Login.css";
 
 function Login() {
-
     const navigate = useNavigate();
 
     const [formData, setFormData] = useState({
@@ -13,29 +12,74 @@ function Login() {
         password: ""
     });
 
+    const [errors, setErrors] = useState({});
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(false);
 
     const handleChange = (e) => {
+        const { name, value } = e.target;
+
         setFormData({
             ...formData,
-            [e.target.name]: e.target.value
+            [name]: value
         });
+
+        setErrors({
+            ...errors,
+            [name]: ""
+        });
+
+        setError("");
+    };
+
+    // Validate login fields
+    const validateForm = () => {
+        const newErrors = {};
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!formData.email.trim()) {
+            newErrors.email = "Email address is required";
+        } else if (!emailRegex.test(formData.email.trim())) {
+            newErrors.email = "Please enter a valid email address";
+        }
+
+        if (!formData.password) {
+            newErrors.password = "Password is required";
+        }
+
+        setErrors(newErrors);
+
+        return Object.keys(newErrors).length === 0;
     };
 
     const handleSubmit = async (e) => {
         e.preventDefault();
 
         setError("");
+
+        // Stop if validation fails
+        if (!validateForm()) {
+            return;
+        }
+
         setLoading(true);
 
         try {
             const response = await api.post(
                 "/api/auth/login",
-                formData
+                {
+                    ...formData,
+                    email: formData.email.trim()
+                }
             );
 
             const { token, email, role } = response.data;
+
+            if (!token || !role) {
+                setError("Invalid login response. Please try again.");
+                return;
+            }
 
             localStorage.setItem("token", token);
             localStorage.setItem("email", email);
@@ -52,10 +96,12 @@ function Login() {
         } catch (err) {
             console.error("Login error:", err.response?.data || err);
 
+            const message = err.response?.data?.message;
+
             setError(
-                err.response?.data?.message ||
-                err.response?.data ||
-                "Invalid email or password. Please try again."
+                typeof message === "string"
+                    ? message
+                    : "Invalid email or password. Please try again."
             );
         } finally {
             setLoading(false);
@@ -68,11 +114,9 @@ function Login() {
             {/* LEFT WELCOME SECTION */}
 
             <div className="login-welcome">
-
                 <div className="login-welcome-content">
 
                     <div className="login-brand">
-
                         <div className="login-brand-icon">
                             <span>🎓</span>
                         </div>
@@ -81,11 +125,9 @@ function Login() {
                             <h2>CareerLaunch</h2>
                             <span>PLACEMENT & LEARNING PORTAL</span>
                         </div>
-
                     </div>
 
                     <div className="login-welcome-text">
-
                         <h1>Your Career Journey Starts Here.</h1>
 
                         <p>
@@ -93,21 +135,17 @@ function Login() {
                             skills and prepare yourself for exciting
                             career opportunities.
                         </p>
-
                     </div>
 
                     <div className="login-welcome-footer">
                         Learn Today. Lead Tomorrow.
                     </div>
-
                 </div>
-
             </div>
 
             {/* RIGHT LOGIN SECTION */}
 
             <div className="login-form-section">
-
                 <div className="login-card">
 
                     <h1>Welcome Back!</h1>
@@ -122,10 +160,9 @@ function Login() {
                         </div>
                     )}
 
-                    <form onSubmit={handleSubmit}>
+                    <form onSubmit={handleSubmit} noValidate>
 
                         <div className="login-form-group">
-
                             <label>Email Address</label>
 
                             <input
@@ -134,13 +171,17 @@ function Login() {
                                 placeholder="Enter your email"
                                 value={formData.email}
                                 onChange={handleChange}
-                                required
+                                className={errors.email ? "input-error" : ""}
                             />
 
+                            {errors.email && (
+                                <small className="field-error">
+                                    {errors.email}
+                                </small>
+                            )}
                         </div>
 
                         <div className="login-form-group">
-
                             <label>Password</label>
 
                             <input
@@ -149,9 +190,14 @@ function Login() {
                                 placeholder="Enter your password"
                                 value={formData.password}
                                 onChange={handleChange}
-                                required
+                                className={errors.password ? "input-error" : ""}
                             />
 
+                            {errors.password && (
+                                <small className="field-error">
+                                    {errors.password}
+                                </small>
+                            )}
                         </div>
 
                         <button type="submit" disabled={loading}>
@@ -166,7 +212,6 @@ function Login() {
                     </p>
 
                 </div>
-
             </div>
 
         </div>
