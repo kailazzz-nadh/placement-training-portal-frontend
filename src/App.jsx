@@ -5,6 +5,8 @@ import Login from "./pages/Login";
 import StudentDashboard from "./pages/StudentDashboard";
 import ModuleDetails from "./pages/ModuleDetails";
 import TrainingModules from "./pages/TrainingModules";
+import AdminLogin from "./pages/AdminLogin";
+import AdminDashboard from "./pages/AdminDashboard";
 
 function App() {
     return (
@@ -22,6 +24,8 @@ function App() {
     element={<ModuleDetails />}
 />
 <Route path="/student/modules" element={<TrainingModules />} />
+<Route path="/admin/login" element={<AdminLogin />} />
+<Route path="/admin/dashboard" element={<AdminDashboard />} />
             </Routes>
         </BrowserRouter>
     );
