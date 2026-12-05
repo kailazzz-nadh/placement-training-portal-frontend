@@ -1,0 +1,271 @@
+
+.training-layout {
+    display: flex;
+    min-height: 100vh;
+    background: #f7f6fc;
+}
+
+.training-main {
+    flex: 1;
+    min-width: 0;
+    padding: 35px 40px;
+}
+
+.training-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.training-subtitle {
+    color: #7952c7;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+}
+
+.training-header h1 {
+    color: #28213d;
+    font-size: 30px;
+    margin: 0 0 8px;
+}
+
+.training-header p:last-child {
+    color: #777286;
+    margin: 0;
+}
+
+.training-search-section {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 3px 15px rgba(40, 25, 75, 0.05);
+    margin-bottom: 35px;
+}
+
+.training-search-box {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    gap: 12px;
+    border: 1px solid #e6e1f0;
+    border-radius: 9px;
+    padding: 0 14px;
+    min-height: 46px;
+}
+
+.training-search-box input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    color: #332b46;
+    background: transparent;
+}
+
+.training-search-box input::placeholder {
+    color: #a19bad;
+}
+
+.clear-search {
+    border: none;
+    background: transparent;
+    color: #7952c7;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.training-filter {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.training-filter label {
+    color: #625b70;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.training-filter select {
+    min-width: 170px;
+    padding: 12px;
+    border: 1px solid #e6e1f0;
+    border-radius: 9px;
+    background: white;
+    color: #332b46;
+    outline: none;
+    cursor: pointer;
+}
+
+.training-results-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.training-results-heading h2 {
+    color: #28213d;
+    font-size: 21px;
+    margin: 0 0 6px;
+}
+
+.training-results-heading p {
+    color: #888194;
+    font-size: 14px;
+    margin: 0;
+}
+
+.module-count {
+    background: #eee8fa;
+    color: #7046bd;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.training-module-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 22px;
+}
+
+.training-module-card {
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border: 1px solid #eeeaf5;
+    border-radius: 14px;
+    padding: 22px;
+    min-height: 245px;
+    box-shadow: 0 3px 15px rgba(40, 25, 75, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.training-module-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(40, 25, 75, 0.09);
+}
+
+.module-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.module-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    background: #f1ecfb;
+    font-size: 22px;
+}
+
+.module-type {
+    color: #7952c7;
+    background: #f3effb;
+    border-radius: 20px;
+    padding: 6px 10px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.module-category {
+    color: #7952c7;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+.training-module-card h3 {
+    color: #302844;
+    font-size: 18px;
+    margin: 0 0 10px;
+}
+
+.module-description {
+    color: #817b8d;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0 0 22px;
+    flex: 1;
+}
+
+.view-module-button {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 11px 14px;
+    border-radius: 8px;
+    background: #7952c7;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+
+.view-module-button:hover {
+    background: #633bad;
+}
+
+.training-message {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 45px 20px;
+    text-align: center;
+    color: #777286;
+}
+
+.training-message > span {
+    font-size: 32px;
+}
+
+.training-message h3 {
+    color: #302844;
+    margin-bottom: 8px;
+}
+
+.training-error button {
+    border: none;
+    border-radius: 7px;
+    padding: 10px 18px;
+    background: #7952c7;
+    color: white;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .training-main {
+        padding: 25px 18px;
+    }
+
+    .training-search-section {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .training-filter {
+        justify-content: space-between;
+    }
+
+    .training-filter select {
+        flex: 1;
+    }
+
+    .training-module-grid {
+        grid-template-columns: 1fr;
+    }
+}

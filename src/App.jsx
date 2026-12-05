@@ -4,6 +4,7 @@ import Register from "./pages/Register";
 import Login from "./pages/Login";
 import StudentDashboard from "./pages/StudentDashboard";
 import ModuleDetails from "./pages/ModuleDetails";
+import TrainingModules from "./pages/TrainingModules";
 
 function App() {
     return (
@@ -20,6 +21,7 @@ function App() {
     path="/student/modules/:id"
     element={<ModuleDetails />}
 />
+<Route path="/student/modules" element={<TrainingModules />} />
             </Routes>
         </BrowserRouter>
     );
