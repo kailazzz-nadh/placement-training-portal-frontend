@@ -8,9 +8,16 @@ function StudentDashboard() {
 
     const studentEmail = localStorage.getItem("email") || "Student";
 
+    // Training module states
     const [modules, setModules] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
+
+    // AI assistant states
+    const [question, setQuestion] = useState("");
+    const [messages, setMessages] = useState([]);
+    const [aiLoading, setAiLoading] = useState(false);
+    const [aiError, setAiError] = useState("");
 
     // Fetch published training modules
     useEffect(() => {
@@ -40,7 +47,66 @@ function StudentDashboard() {
 
     }, []);
 
+    // Ask AI doubt
+    const handleAskDoubt = async (e) => {
+
+        e.preventDefault();
+
+        if (!question.trim() || aiLoading) {
+            return;
+        }
+
+        const currentQuestion = question.trim();
+
+        // Display student question
+        setMessages((prev) => [
+            ...prev,
+            {
+                role: "student",
+                text: currentQuestion
+            }
+        ]);
+
+        setQuestion("");
+        setAiLoading(true);
+        setAiError("");
+
+        try {
+
+            const response = await api.post(
+                "/api/student/doubts",
+                {
+                    question: currentQuestion
+                }
+            );
+
+            // Display AI answer
+            setMessages((prev) => [
+                ...prev,
+                {
+                    role: "ai",
+                    text: response.data.answer
+                }
+            ]);
+
+        } catch (err) {
+
+            console.error("AI doubt assistant error:", err);
+
+            setAiError(
+                err.response?.data?.message ||
+                "Unable to get an answer. Please try again."
+            );
+
+        } finally {
+
+            setAiLoading(false);
+
+        }
+    };
+
     return (
+
         <div className="dashboard-container">
 
             <Sidebar />
@@ -91,6 +157,151 @@ function StudentDashboard() {
                     <div className="welcome-emoji">
                         🚀
                     </div>
+
+                </section>
+
+
+                {/* AI DOUBT ASSISTANT */}
+
+                <section className="ai-assistant-section">
+
+                    <div className="ai-assistant-header">
+
+                        <div>
+
+                            <span className="ai-label">
+                                YOUR PERSONAL LEARNING ASSISTANT
+                            </span>
+
+                            <h2>AI Doubt Assistant</h2>
+
+                            <p>
+                                Have a question? Ask anything about programming,
+                                aptitude, technical concepts or interview preparation.
+                            </p>
+
+                        </div>
+
+                        <div className="ai-icon">
+                            ✨
+                        </div>
+
+                    </div>
+
+
+                    {/* CHAT MESSAGES */}
+
+                    <div className="ai-chat-messages">
+
+                        {messages.length === 0 && (
+
+                            <div className="ai-empty-state">
+
+                                <span>💬</span>
+
+                                <h3>
+                                    What would you like to learn today?
+                                </h3>
+
+                                <p>
+                                    Ask your first question to get started.
+                                </p>
+
+                            </div>
+
+                        )}
+
+
+                        {messages.map((message, index) => (
+
+                            <div
+                                key={index}
+                                className={`chat-message ${message.role}`}
+                            >
+
+                                <div className="chat-avatar">
+                                    {message.role === "student" ? "👤" : "✨"}
+                                </div>
+
+                                <div className="chat-bubble">
+
+                                    <strong>
+                                        {message.role === "student"
+                                            ? "You"
+                                            : "AI Assistant"}
+                                    </strong>
+
+                                    <p>{message.text}</p>
+
+                                </div>
+
+                            </div>
+
+                        ))}
+
+
+                        {/* AI LOADING */}
+
+                        {aiLoading && (
+
+                            <div className="chat-message ai">
+
+                                <div className="chat-avatar">
+                                    ✨
+                                </div>
+
+                                <div className="chat-bubble">
+
+                                    <strong>AI Assistant</strong>
+
+                                    <p className="ai-thinking">
+                                        Thinking...
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        )}
+
+                    </div>
+
+
+                    {/* AI ERROR */}
+
+                    {aiError && (
+
+                        <div className="ai-error">
+                            {aiError}
+                        </div>
+
+                    )}
+
+
+                    {/* QUESTION INPUT */}
+
+                    <form
+                        className="ai-chat-form"
+                        onSubmit={handleAskDoubt}
+                    >
+
+                        <input
+                            type="text"
+                            placeholder="Type your question here..."
+                            value={question}
+                            onChange={(e) => setQuestion(e.target.value)}
+                            disabled={aiLoading}
+                            maxLength={2000}
+                        />
+
+                        <button
+                            type="submit"
+                            disabled={aiLoading || !question.trim()}
+                        >
+                            {aiLoading ? "Thinking..." : "Ask AI ✨"}
+                        </button>
+
+                    </form>
 
                 </section>
 
@@ -148,11 +359,13 @@ function StudentDashboard() {
                     <div className="section-heading">
 
                         <div>
+
                             <h2>Available Training Modules</h2>
 
                             <p>
                                 Explore the learning resources available to you
                             </p>
+
                         </div>
 
                     </div>
@@ -161,26 +374,34 @@ function StudentDashboard() {
                     {/* LOADING */}
 
                     {loading && (
+
                         <div className="module-message">
                             Loading training modules...
                         </div>
+
                     )}
 
 
                     {/* ERROR */}
 
                     {!loading && error && (
+
                         <div className="module-error">
                             {error}
                         </div>
+
                     )}
 
 
                     {/* EMPTY STATE */}
 
                     {!loading && !error && modules.length === 0 && (
+
                         <div className="module-message">
-                            <div className="empty-icon">📚</div>
+
+                            <div className="empty-icon">
+                                📚
+                            </div>
 
                             <h3>No Training Modules Available</h3>
 
@@ -188,7 +409,9 @@ function StudentDashboard() {
                                 Training modules will appear here
                                 once they are published.
                             </p>
+
                         </div>
+
                     )}
 
 
@@ -200,19 +423,24 @@ function StudentDashboard() {
 
                             {modules.map((module) => (
 
-                               <div
-    className="learning-card"
-    key={module.id}
-    onClick={() => window.location.href = `/student/modules/${module.id}`}
-    style={{ cursor: "pointer" }}
->
+                                <div
+                                    className="learning-card"
+                                    key={module.id}
+                                    onClick={() =>
+                                        window.location.href =
+                                        `/student/modules/${module.id}`
+                                    }
+                                    style={{ cursor: "pointer" }}
+                                >
 
                                     <div className="learning-icon">
+
                                         {module.contentType === "VIDEO"
                                             ? "🎥"
                                             : module.contentType === "DOCUMENT"
-                                            ? "📄"
-                                            : "📚"}
+                                                ? "📄"
+                                                : "📚"}
+
                                     </div>
 
                                     <span className="module-category">
@@ -247,6 +475,7 @@ function StudentDashboard() {
             </main>
 
         </div>
+
     );
 }
 
