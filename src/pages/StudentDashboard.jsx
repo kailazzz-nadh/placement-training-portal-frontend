@@ -93,10 +93,35 @@ function StudentDashboard() {
 
             console.error("AI doubt assistant error:", err);
 
-            setAiError(
-                err.response?.data?.message ||
-                "Unable to get an answer. Please try again."
-            );
+            const status = err.response?.status;
+            const backendMessage =
+                typeof err.response?.data?.message === "string"
+                    ? err.response.data.message
+                    : "";
+
+            if (status === 401) {
+                setAiError("Your login session has expired. Please log in again.");
+            } else if (status === 429) {
+                setAiError(
+                    backendMessage ||
+                    "AI assistant is busy right now. Please wait a moment and try again."
+                );
+            } else if (status === 502 || status === 503 || status === 504 || status === 500) {
+                setAiError(
+                    backendMessage ||
+                    "AI assistant is temporarily unavailable. Please try again shortly."
+                );
+            } else if (status === 400) {
+                setAiError(
+                    backendMessage ||
+                    "Please enter a valid question."
+                );
+            } else {
+                setAiError(
+                    backendMessage ||
+                    "Unable to reach the AI assistant. Please try again."
+                );
+            }
 
         } finally {
 
